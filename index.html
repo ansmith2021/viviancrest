@@ -51,9 +51,9 @@ footer{padding:28px 40px;text-align:center;color:var(--muted);font-size:14px;bor
 <section id=about class="band about"><div class=wrap><h2 class=sec>About</h2><p class=sec-sub>Writer, colorist, and devoted collector of far too many books.</p>
 <div class=cols><p>Some of my best ideas show up with a cup of tea and a fresh set of colored pencils. I write about coloring books and the small pleasures of everyday life.</p><p>I spend most of my days in a cozy study surrounded by books, and I hope my pages feel like a deep breath — slow down, pick up a pencil, make something pretty.</p></div></div></section>
 <section id=books class="band"><div class=wrap><h2 class=sec>My Books</h2><p class=sec-sub>Pages to slow down with.</p>
-<div id="cs-books" class="cs-grid"></div><p class="cs-more"><a href="https://countrysmart.net/bookstore/">Browse all books in the COUNTRYSMART bookstore &rarr;</a></p></div></section>
+<div id="cs-books" class="cs-grid"></div><p class="cs-more"><a href="https://countrysmart.net/bookstore/" target="_blank" rel="noopener noreferrer">Browse all books in the COUNTRYSMART bookstore &rarr;</a></p></div></section>
 <section id=writing class="band about"><div class=wrap><h2 class=sec>My Articles</h2><p class=sec-sub>Recent pieces, also featured on COUNTRYSMART.</p>
-<div id="cs-articles" class="cs-grid"></div><p class="cs-more"><a href="https://countrysmart.net/author/vivian-crest/">See all articles on COUNTRYSMART &rarr;</a></p></div></section>
+<div id="cs-articles" class="cs-grid"></div><p class="cs-more"><a href="https://countrysmart.net/author/vivian-crest/" target="_blank" rel="noopener noreferrer">See all articles on COUNTRYSMART &rarr;</a></p></div></section>
 <section id=contact class="band contact"><div class=wrap><h2>Get in touch</h2><p>A kind word or a coloring idea? I’d love to hear from you.</p>
 <a class="btn primary" href="mailto:vivian@viviancrest.com">Email Vivian</a></div></section>
 <footer>&copy; 2026 Vivian Crest &middot; A COUNTRYSMART author</footer>
@@ -71,7 +71,7 @@ fetch(CS+"/wp-json/wp/v2/posts?per_page=50&_fields=id,link,date,author,title,exc
    el.innerHTML=mine.map(function(p){
      var img=p.jetpack_featured_media_url?('<img src="'+p.jetpack_featured_media_url+'" alt="" loading="lazy">'):'';
      var d=new Date(p.date).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"});
-     return '<a class="cs-card" href="'+p.link+'">'+img+'<div class="cc"><div class="dt">'+d+'</div><h3>'+p.title.rendered+'</h3><p class="ex">'+clip(p.excerpt.rendered)+'</p></div></a>';
+     return '<a class="cs-card" href="'+p.link+'" target="_blank" rel="noopener noreferrer">'+img+'<div class="cc"><div class="dt">'+d+'</div><h3>'+p.title.rendered+'</h3><p class="ex">'+clip(p.excerpt.rendered)+'</p></div></a>';
    }).join("");
  }).catch(function(){var el=document.getElementById("cs-articles"); if(el) el.outerHTML='<p class="cs-empty">See the latest articles on COUNTRYSMART.</p>';});
 var bb=document.getElementById("cs-books");
@@ -88,7 +88,7 @@ if(bb){
        var esc=function(v){return String(v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");};
        var fallback='<div class="cover bk-fallback">'+esc(plain)+'</div>';
        var img=cover?('<img src="'+esc(cover)+'" alt="'+esc(plain+' front cover')+'" loading="lazy">'):fallback;
-       return '<a class="cs-card bk" href="'+b.link+'">'+img+'<div class="cc"><h3>'+b.title.rendered+'</h3></div></a>';
+       return '<a class="cs-card bk" href="'+b.link+'" target="_blank" rel="noopener noreferrer">'+img+'<div class="cc"><h3>'+b.title.rendered+'</h3></div></a>';
      }).join("");
      bb.querySelectorAll(".cs-card.bk img").forEach(function(im){
        function useFallback(){
@@ -100,7 +100,7 @@ if(bb){
        if(im.complete&&!im.naturalWidth){useFallback();} else {im.addEventListener("error",useFallback,{once:true});}
      });
    }).catch(function(){bb.outerHTML='<p class="cs-empty">Find the books on COUNTRYSMART.</p>';});
- } else { bb.outerHTML='<p class="cs-empty">New titles coming soon \u2014 meanwhile, browse the <a href="'+CS+'/bookstore/">COUNTRYSMART bookstore</a>.</p>'; }
+ } else { bb.outerHTML='<p class="cs-empty">New titles coming soon \u2014 meanwhile, browse the <a href="'+CS+'/bookstore/" target="_blank" rel="noopener noreferrer">COUNTRYSMART bookstore</a>.</p>'; }
 }
 })();
 </script>
